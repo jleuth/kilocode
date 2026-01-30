@@ -301,6 +301,16 @@
 					"light": "assets/icons/kilo-light.svg",
 					"dark": "assets/icons/kilo-dark.svg"
 				}
+			},
+			{
+				"command": "kilo-code.explainSymbol",
+				"title": "Explain Symbol",
+				"category": "%configuration.title%"
+			},
+			{
+				"command": "kilo-code.clearSymbolExplanationCache",
+				"title": "Clear Symbol Explanation Cache",
+				"category": "%configuration.title%"
 			}
 		],
 		"menus": {
@@ -326,6 +336,10 @@
 				{
 					"command": "kilo-code.addToContext",
 					"group": "1_actions@4"
+				},
+				{
+					"command": "kilo-code.explainSymbol",
+					"group": "2_symbol@1"
 				}
 			],
 			"terminal/context": [
@@ -474,6 +488,12 @@
 				"mac": "cmd+alt+a",
 				"win": "ctrl+alt+a",
 				"linux": "ctrl+alt+a"
+			},
+			{
+				"command": "kilo-code.explainSymbol",
+				"key": "ctrl+shift+e",
+				"mac": "cmd+shift+e",
+				"when": "editorTextFocus"
 			}
 		],
 		"submenus": [

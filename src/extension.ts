@@ -47,6 +47,7 @@ import {
 } from "./activate"
 import { initializeI18n } from "./i18n"
 import { registerGhostProvider } from "./services/ghost" // kilocode_change
+import { registerSymbolExplainer } from "./services/symbol-explainer" // kilocode_change
 import { registerMainThreadForwardingLogger } from "./utils/fowardingLogger" // kilocode_change
 import { getKiloCodeWrapperProperties } from "./core/kilocode/wrapper" // kilocode_change
 import { checkAnthropicApiKeyConflict } from "./utils/anthropicApiKeyWarning" // kilocode_change
@@ -517,6 +518,7 @@ export async function activate(context: vscode.ExtensionContext) {
 	// Don't register the ghost provider for the CLI
 	if (kiloCodeWrapperCode !== "cli") {
 		registerGhostProvider(context, provider)
+		registerSymbolExplainer(context, provider) // kilocode_change: Symbol explanation feature
 	}
 	registerCommitMessageProvider(context, outputChannel) // kilocode_change
 	// kilocode_change end - Kilo Code specific registrations
